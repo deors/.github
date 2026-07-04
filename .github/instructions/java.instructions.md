@@ -9,12 +9,12 @@ applyTo: "**/*.java"
 - Prefer composition over inheritance; use interfaces to define contracts
 
 ## Java Version Best Practices
-- Target Java 21+ (current LTS); use preview features only when explicitly requested
+- Target the latest LTS version (verify at https://adoptium.net/temurin/releases/ before starting a new project); use preview features only when explicitly requested
 - Use `var` for local variable type inference when it improves readability
 - Use records for immutable data carriers, sealed classes for controlled inheritance, and pattern matching for `instanceof` and `switch`
 - Use text blocks for multi-line strings; prefer switch expressions over switch statements
-- Use virtual threads (Java 21) for I/O-bound concurrency instead of reactive frameworks where appropriate
-- Use Streams API for collection operations; prefer `.toList()` (Java 16+) over `Collectors.toList()`
+- Use virtual threads for I/O-bound concurrency instead of reactive frameworks where appropriate
+- Use Streams API for collection operations; prefer `.toList()` over `Collectors.toList()`
 - Use `Optional` to handle potentially null return values; avoid `Optional` in fields or parameters
 - Use try-with-resources for all `AutoCloseable` resources
 

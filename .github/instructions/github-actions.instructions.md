@@ -34,6 +34,7 @@ applyTo: ".github/workflows/**"
 
 ## Caching and Optimization
 - Cache dependencies using tool-specific built-in caching (`setup-java cache: maven`, `setup-node cache: npm`) before falling back to `actions/cache@v4`
+- For Java workflows, always use the latest LTS version; verify at https://adoptium.net/temurin/releases/ and update `java-version` accordingly rather than hardcoding an older release
 - Use `actions/upload-artifact@v4` and `actions/download-artifact@v4` to share data between jobs
 - Run independent jobs in parallel; use `needs` only when there is a true dependency
 - Use `fetch-depth: 1` (shallow clone) unless full history is required
@@ -95,10 +96,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
-          java-version: '21'
+          java-version: '25'
           distribution: 'temurin'
           cache: 'maven'
 
