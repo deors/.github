@@ -2,6 +2,9 @@
 applyTo: "**/*.java"
 ---
 
+## Project Structure
+- Follow the standard Maven project layout (`src/main/java`, `src/test/java`)
+
 ## Code Style and Conventions
 - Follow Java naming conventions (camelCase for methods/variables, PascalCase for classes)
 - Use meaningful and descriptive names for classes, methods, and variables
@@ -9,7 +12,8 @@ applyTo: "**/*.java"
 - Prefer composition over inheritance; use interfaces to define contracts
 
 ## Java Version Best Practices
-- Target the latest LTS version (verify at https://adoptium.net/temurin/releases/ before starting a new project); use preview features only when explicitly requested
+- Target the latest Java version, even if it is not an LTS release (verify at https://adoptium.net/temurin/releases/ before starting a new project)
+- Use preview features only when explicitly requested
 - Use `var` for local variable type inference when it improves readability
 - Use records for immutable data carriers, sealed classes for controlled inheritance, and pattern matching for `instanceof` and `switch`
 - Use text blocks for multi-line strings; prefer switch expressions over switch statements
@@ -25,8 +29,10 @@ applyTo: "**/*.java"
 - Aim for high coverage of business logic; use parameterized tests to avoid duplication
 
 ## Build and Dependency Management
-- Use Maven or Gradle for dependency management; specify versions explicitly
-- Use Maven `<dependencyManagement>` or Gradle version catalogs in multi-module projects
+- Use Maven for dependency management; specify versions explicitly
+- Use `<properties>` for version management
+- Use Maven profiles for environment-specific builds
+- Use Maven `<dependencyManagement>` in multi-module projects
 - Keep dependencies up to date and prefer BOM imports for version alignment
 
 ## Error Handling
@@ -50,13 +56,3 @@ applyTo: "**/*.java"
 - Write Javadoc for all public APIs; document parameters, return values, and thrown exceptions
 - Document complex algorithms or non-obvious business logic; keep comments synchronized with code
 - Explain the "why", not just the "what"
-
-## Build Tool Integration
-
-### Maven
-- Follow the standard Maven project layout (`src/main/java`, `src/test/java`)
-- Use `<properties>` for version management; use Maven profiles for environment-specific builds
-
-### Gradle
-- Prefer the Kotlin DSL (`build.gradle.kts`) for better IDE support and type safety
-- Use `buildSrc` or convention plugins for shared build logic in multi-module projects
